@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yalla Gouna</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    /* ================= الهيدر ================= */
+    .yg-header {
+      background-color: #0B192C;
+      padding: 14px 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .yg-container {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      gap: 15px;
+    }
+
+    .yg-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .yg-logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38BDF8;
+      background-color: #ffffff;
+    }
+
+    .yg-brand-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .yg-brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #38BDF8;
+      line-height: 1.1;
+      font-style: italic;
+    }
+
+    .yg-brand-subtitle {
+      font-size: 11px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .yg-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .yg-nav a {
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .yg-nav a:hover,
+    .yg-nav a.active {
+      color: #38BDF8;
+    }
+
+    .yg-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .yg-flags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .yg-flag-btn {
+      background: none;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .yg-flag-btn:hover,
+    .yg-flag-btn.active {
+      transform: scale(1.12);
+      border-color: #38BDF8;
+    }
+
+    .yg-flag-btn img {
+      width: 26px;
+      height: 18px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .yg-cta-btn {
+      background-color: #EBC334;
+      color: #111111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 22px;
+      border-radius: 25px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .yg-cta-btn:hover {
+      background-color: #DFB522;
+      transform: translateY(-1px);
+    }
+
+    /* ================= القسم الأول: السلايدر (75%) + الفيديو (25%) ================= */
+    .yg-hero-section {
+      max-width: 1250px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+      direction: rtl;
+    }
+
+    .yg-slider-wrapper {
+      flex: 0 0 calc(75% - 10px);
+      max-width: calc(75% - 10px);
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 400px;
+      background-color: #0B192C;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .yg-slides-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s ease-in-out;
+    }
+
+    .yg-slide {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .yg-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .yg-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      color: #FFFFFF;
+    }
+
+    .yg-slide-overlay h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .yg-slide-overlay p {
+      font-size: 15px;
+      max-width: 580px;
+      line-height: 1.6;
+      color: #F1F5F9;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .yg-slider-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .yg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yg-dot.active {
+      width: 24px;
+      border-radius: 10px;
+      background-color: #EBC334;
+    }
+
+    .yg-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(11, 25, 44, 0.65);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .yg-arrow:hover {
+      background-color: #0B192C;
+    }
+
+    .yg-arrow.prev { right: 14px; }
+    .yg-arrow.next { left: 14px; }
+
+    .yg-video-wrapper {
+      flex: 0 0 calc(25% - 10px);
+      max-width: calc(25% - 10px);
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #000000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .yg-video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .yg-video-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: rgba(11, 25, 44, 0.82);
+      color: #38BDF8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ================= الأقسام السفلية ================= */
+    .yg-page-section {
+      max-width: 1250px;
+      margin: 40px auto;
+      padding: 32px 24px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 6px 22px rgba(11, 25, 44, 0.08);
+      border: 1px solid #E2E8F0;
+    }
+
+    .yg-section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0B192C;
+      margin-bottom: 18px;
+      border-bottom: 3px solid #38BDF8;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    /* مربع "شوف رحلتك" */
+    .yg-watch-trip-box {
+      background: linear-gradient(135deg, #0B192C 0%, #163252 100%);
+      color: #FFFFFF;
+      padding: 24px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      cursor: pointer;
+      border: 2px solid #38BDF8;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yg-watch-trip-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .yg-watch-trip-info h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #38BDF8;
+      margin-bottom: 6px;
+    }
+
+    .yg-watch-trip-info p {
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+
+    .yg-watch-trip-btn {
+      background-color: #EBC334;
+      color: #111111;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* قائمة البروجرامات المكبرة */
+   .yg-programs-container {
+  display: block;
+  margin-top: 26px;
+}
+
+  .yg-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 30px;
+}
+
+.yg-program-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yg-program-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.yg-program-card.selected {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.yg-program-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.yg-program-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.yg-program-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yg-program-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.yg-program-price {
+  font-weight: 800;
+  color: #0284c7;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.yg-program-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.yg-program-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.yg-btn-book {
+  flex: 1;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.yg-btn-book:hover {
+  background-color: #1d4ed8;
+}
+
+.yg-program-card.selected .yg-btn-book {
+  background-color: #16a34a;
+}
+
+.yg-btn-details {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.yg-btn-details:hover {
+  background-color: #bae6fd;
+}
+
+    /* ================= صفحة بيضاء كاملة على الشاشة للتفاصيل ================= */
+    .yg-white-details-page {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #FFFFFF;
+      z-index: 9999;
+      overflow-y: auto;
+      padding: 40px 24px;
+    }
+
+    .yg-white-details-page.open {
+      display: block;
+    }
+
+    .yg-white-page-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      padding-bottom: 40px;
+    }
+
+    .yg-back-programs-btn {
+      background-color: #0B192C;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .yg-back-programs-btn:hover {
+      background-color: #1E293B;
+    }
+
+    .yg-detail-page-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0B192C;
+      margin-bottom: 12px;
+    }
+
+    .yg-detail-page-price {
+      display: inline-block;
+      background-color: #E0F2FE;
+      color: #0284C7;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .yg-detail-page-desc {
+      font-size: 18px;
+      line-height: 1.85;
+      color: #334155;
+      margin-bottom: 28px;
+    }
+
+    .yg-detail-page-imgs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .yg-detail-page-imgs img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* ================= قسم سجل حجزك بعداد سهمين ورقم في النص ================= */
+    .yg-booking-summary {
+      background-color: #F0F9FF;
+      border: 2px solid #38BDF8;
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 10px;
+    }
+
+    .yg-booking-summary h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0B192C;
+      margin-bottom: 14px;
+    }
+
+    .yg-selected-list-box {
+      background-color: #FFFFFF;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid #BAE6FD;
+      margin-bottom: 20px;
+      font-size: 15px;
+      color: #0B192C;
+    }
+
+    .yg-selected-list-box strong {
+      color: #0284C7;
+    }
+
+    .yg-guests-control-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .yg-guests-label {
+      font-weight: 700;
+      color: #0B192C;
+      font-size: 16px;
+    }
+
+    .yg-stepper-box {
+      display: inline-flex;
+      align-items: center;
+      background-color: #FFFFFF;
+      border: 2px solid #0B192C;
+      border-radius: 14px;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .yg-step-btn {
+      background-color: #0B192C;
+      color: #FFFFFF;
+      border: none;
+      width: 46px;
+      height: 46px;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .yg-step-btn:hover {
+      background-color: #0284C7;
+    }
+
+    .yg-step-number {
+      min-width: 64px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0B192C;
+      padding: 0 12px;
+    }
+
+    .yg-booking-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #BAE6FD;
+    }
+
+    .yg-total-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0B192C;
+    }
+
+    .yg-total-price span.num {
+      font-size: 28px;
+      color: #0284C7;
+    }
+
+    .yg-wa-btn {
+      background-color: #25D366;
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .yg-wa-btn:hover {
+      background-color: #1EBE5D;
+      transform: translateY(-1px);
+    }
+
+    .yg-section-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #334155;
+    }
+
+    /* ================= التجاوب مع الشاشات ================= */
+    @media (max-width: 900px) {
+      .yg-container {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .yg-nav {
+        order: 2;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 10px 0;
+        width: 100%;
+      }
+
+      .yg-actions {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .yg-hero-section {
+        flex-direction: column;
+      }
+
+      .yg-slider-wrapper,
+      .yg-video-wrapper {
+        flex: 0 0 100%;
+        max-width: 100%;
+        height: 320px;
+      }
+
+      .yg-slide-overlay h2 {
+        font-size: 22px;
+      }
+
+      .yg-programs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header class="yg-header">
+    <div class="yg-container">
+      <a href="#home" class="yg-brand">
+        <img src="logo.png" alt="Yalla Gouna Logo" class="yg-logo-img" onerror="this.src='https://placehold.co/100x100/38BDF8/FFFFFF?text=YG'">
+        <div class="yg-brand-text">
+          <span class="yg-brand-title">Yalla Gouna</span>
+          <span class="yg-brand-subtitle" data-i18n="tagline">Your Experience Starts Here</span>
+        </div>
+      </a>
+
+      <nav class="yg-nav" id="nav-links">
+        <a href="#home" class="active" data-i18n="home">الرئيسية</a>
+        <a href="#custom-trip" data-i18n="custom">ظبط رحلتك على مزاجك</a>
+        <a href="#about" data-i18n="about">من نحن</a>
+      </nav>
+
+      <div class="yg-actions">
+        <div class="yg-flags">
+          <button type="button" class="yg-flag-btn active" onclick="setLanguage('ar', this)" title="العربية">
+            <img src="https://flagcdn.com/w40/eg.png" alt="العربية">
+          </button>
+          <button type="button" class="yg-flag-btn" onclick="setLanguage('en', this)" title="English">
+            <img src="https://flagcdn.com/w40/gb.png" alt="English">
+          </button>
+          <button type="button" class="yg-flag-btn" onclick="setLanguage('de', this)" title="Deutsch">
+            <img src="https://flagcdn.com/w40/de.png" alt="Deutsch">
+          </button>
+          <button type="button" class="yg-flag-btn" onclick="setLanguage('ru', this)" title="Русский">
+            <img src="https://flagcdn.com/w40/ru.png" alt="Русский">
+          </button>
+        </div>
+
+        <a href="#custom-trip" class="yg-cta-btn" data-i18n="book">احجز الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الأول: الرئيسية (75% صور + 25% فيديو) -->
+  <section id="home" class="yg-hero-section">
+    <div class="yg-slider-wrapper" id="ygSlider">
+      <div class="yg-slides-track" id="ygTrack">
+        <div class="yg-slide">
+          <img src="gouna1.jpg" alt="El Gouna" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80'">
+          <div class="yg-slide-overlay">
+            <h2 data-i18n="slide1_title">اكتشف الجونة على طريقتك</h2>
+            <p data-i18n="slide1_desc">رحلات يومية، يخوت ومشاهدة الدلافين، سهرات ليلية، وإقامات مميزة مصممة خصيصاً لراحتك داخل الجونة.</p>
+          </div>
+        </div>
+
+        <div class="yg-slide">
+          <img src="gouna2.jpg" alt="Yacht Trips" onerror="this.src='https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=80'">
+          <div class="yg-slide-overlay">
+            <h2 data-i18n="slide2_title">رحلات يخت ومشاهدة الدلافين</h2>
+            <p data-i18n="slide2_desc">استمتع بيوم كامل في عرض البحر الأحمر مع السنوركلينج والغداء على متن اليخت.</p>
+          </div>
+        </div>
+
+        <div class="yg-slide">
+          <img src="gouna3.jpg" alt="Nightlife" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80'">
+          <div class="yg-slide-overlay">
+            <h2 data-i18n="slide3_title">أقوى السهرات والحفلات الليلية</h2>
+            <p data-i18n="slide3_desc">دخول وتنظيم كامل لأفضل أماكن السهر في المارينا والداون تاون بأفضل الأسعار.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="yg-arrow prev" onclick="moveSlide(-1)">❮</button>
+      <button type="button" class="yg-arrow next" onclick="moveSlide(1)">❯</button>
+      <div class="yg-slider-dots" id="ygDots"></div>
+    </div>
+
+    <div class="yg-video-wrapper">
+      <span class="yg-video-badge" data-i18n="video_badge">شاهد التجربة 🎬</span>
+      <video id="ygPromoVideo" controls autoplay muted loop playsinline>
+        <source src="promo.mp4" type="video/mp4">
+        <span data-i18n="video_fallback">متصفحك لا يدعم تشغيل الفيديو.</span>
+      </video>
+    </div>
+  </section>
+
+ <div id="ygProgramsGrid" class="yg-programs-grid">
+  <article class="yg-program-card" data-program-key="prog1" data-price="120" data-img1="gouna1.jpg" data-img2="Downtown.jpg">
+    <img class="yg-program-img" src="gouna1.jpg" alt="El Gouna Sightseeing Tour">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog1_title">1. جولة حرة في الجونة</h3>
+        <span class="yg-program-price">€120</span>
+      </div>
+      <p class="yg-program-desc" data-i18n="prog1_desc">استكشف أبرز معالم الجونة والمارينا والداون تاون بتنظيم مرن ومريح.</p>
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog2" data-price="110" data-img1="يخت benner yech.png" data-img2="gouna2.jpg">
+    <img class="yg-program-img" src="يخت benner yech.png" alt="Yacht & Dolphin Trip">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog2_title">2. رحلة يخت ومشاهدة الدلافين</h3>
+        <span class="yg-program-price">€110</span>
+      </div>
+      <p class="yg-program-desc" data-i18n="prog2_desc">يوم بحري كامل لمشاهدة الدلافين مع توقفات بحرية وغداء على متن اليخت.</p>
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog3" data-price="45" data-img1="gouna2.jpg" data-img2="gouna3.jpg">
+    <img class="yg-program-img" src="gouna2.jpg" alt="Nightlife & Parties">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog3_title">3. سهرات وحفلات ليلية</h3>
+        <span class="yg-program-price">€45</span>
+      </div>
+      <p class="yg-program-desc" data-i18n="prog3_desc">سهرات مسائية وحجوزات لأبرز الأماكن والفعاليات الليلية في الجونة.</p>
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog4" data-price="180" data-img1="فيلا .jpg" data-img2="gouna1.jpg">
+    <img class="yg-program-img" src="فيلا .jpg" alt="Villa or Chalet Stay">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog4_title">4. إقامة فيلا أو شاليه في الجونة</h3>
+        <span class="yg-program-price">€180</span>
+      </div>
+      <p class="yg-program-desc" data-i18n="prog4_desc">فيلات وشاليهات مختارة بعناية لإقامة مريحة وخصوصية داخل الجونة.</p>
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="yg-program-card" data-program-key="prog5" data-price="240" data-img1="gouna2.jpg" data-img2="فيلا .jpg">
+    <img class="yg-program-img" src="gouna2.jpg" alt="Complete Combo Package">
+    <div class="yg-program-body">
+      <div class="yg-program-top">
+        <h3 class="yg-program-title" data-i18n="prog5_title">5. باكج متكامل (جولة + بحر + سهرة)</h3>
+        <span class="yg-program-price">€240</span>
+      </div>
+      <p class="yg-program-desc" data-i18n="prog5_desc">باكج يجمع الجولة والرحلة البحرية والسهرة في خطة واحدة متكاملة.</p>
+      <div class="yg-program-actions">
+        <button type="button" class="yg-btn-book" data-i18n="book_now">احجز الآن</button>
+        <button type="button" class="yg-btn-details" data-i18n="details">التفاصيل</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="yg-book-now-bar">
+  <span id="ygSelectedSummary"></span>
+  <button type="button" id="ygMainBookBtn" class="yg-main-book-btn" data-i18n="book_now">احجز الآن</button>
+</div>
+
+<!-- الصفحة البيضاء الكاملة للتفاصيل + زر عودة للبرامج -->
+<div class="yg-white-details-page" id="whiteDetailsPage" style="display: none;">
+  <div class="yg-white-page-inner">
+    <button type="button" class="yg-back-programs-btn" onclick="closeWhiteDetailsPage()">
+      <span>→</span>
+      <span data-i18n="back_to_programs">عودة للبرامج</span>
+    </button>
+
+    <h2 class="yg-detail-page-title" id="detailPageTitle"></h2>
+    <div class="yg-detail-page-price" id="detailPagePrice"></div>
+    <p class="yg-detail-page-desc" id="detailPageDesc"></p>
+
+    <div class="yg-detail-page-imgs">
+      <img id="detailImg1" src="" alt="Program Image 1">
+      <img id="detailImg2" src="" alt="Program Image 2">
+    </div>
+  </div>
+</div>
+      <!-- قسم "سجل حجزك" -->
+      <div class="yg-booking-summary" id="registerBookingBox">
+        <h3 data-i18n="register_heading">سجل حجزك</h3>
+
+        <div class="yg-selected-list-box">
+          <strong data-i18n="you_selected_label">أنت اخترت:</strong>
+          <span id="selectedProgramsText" data-i18n="none_selected">لم تقم باختيار أي بروجرام بعد</span>
+        </div>
+
+        <!-- عداد عدد الأفراد: سهم شمال، رقم في النص، سهم يمين -->
+        <div class="yg-guests-control-row">
+          <span class="yg-guests-label" data-i18n="select_guests_label">عدد الأفراد:</span>
+          <div class="yg-stepper-box">
+            <button type="button" class="yg-step-btn" onclick="changeGuestCount(-1)" aria-label="Decrease">‹</button>
+            <span class="yg-step-number" id="guestCountDisplay">1</span>
+            <button type="button" class="yg-step-btn" onclick="changeGuestCount(1)" aria-label="Increase">›</button>
+          </div>
+        </div>
+
+        <div class="yg-booking-footer">
+          <div class="yg-total-price">
+            <span data-i18n="total_price_label">السعر الإجمالي:</span>
+            <span class="num" id="finalTotalEur">0</span> €
+          </div>
+
+          <button type="button" class="yg-wa-btn" onclick="confirmOnWhatsApp()" data-i18n="confirm_wa_btn">
+            تأكيد عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الصفحة البيضاء الكاملة للتفاصيل + زر عودة للبرامج -->
+  <div class="yg-white-details-page" id="whiteDetailsPage">
+    <div class="yg-white-page-inner">
+      <button type="button" class="yg-back-programs-btn" onclick="closeWhiteDetailsPage()">
+        <span>→</span>
+        <span data-i18n="back_to_programs">عودة للبرامج</span>
+      </button>
+
+      <h2 class="yg-detail-page-title" id="detailPageTitle"></h2>
+      <div class="yg-detail-page-price" id="detailPagePrice"></div>
+      <p class="yg-detail-page-desc" id="detailPageDesc"></p>
+
+      <div class="yg-detail-page-imgs">
+        <img id="detailImg1" src="" alt="Program Image 1">
+        <img id="detailImg2" src="" alt="Program Image 2">
+      </div>
+    </div>
+  </div>
+
+  <!-- القسم الثالث: من نحن -->
+  <section id="about" class="yg-page-section">
+    <h2 class="yg-section-title" data-i18n="about_heading">من نحن</h2>
+    <p class="yg-section-desc" data-i18n="about_text">
+      يلا جونا تجربة متكاملة لتنظيم رحلات الجونة واليخوت والسهرات والإقامات بسهولة ووضوح، مع اهتمام بأدق التفاصيل من لحظة وصولك وحتى نهاية رحلتك.
+    </p>
+  </section>
+
+  <script>
+    const programMedia = {
+      p1: {
+        price: '120 €',
+        img1: 'gouna1.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna2.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+      },
+      p2: {
+        price: '110 €',
+        img1: 'gouna2.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna1.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80'
+      },
+      p3: {
+        price: '45 €',
+        img1: 'gouna3.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna1.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80'
+      },
+      p4: {
+        price: '50 €',
+        img1: 'gouna1.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna2.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80'
+      },
+      p5: {
+        price: '80 €',
+        img1: 'gouna2.jpg',
+        fallback1: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
+        img2: 'gouna3.jpg',
+        fallback2: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=900&q=80'
+      }
+    };
+
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        home: 'الرئيسية',
+        custom: 'ظبط رحلتك على مزاجك',
+        about: 'من نحن',
+        book: 'احجز الآن',
+        tagline: 'Your Experience Starts Here',
+        slide1_title: 'اكتشف الجونة على طريقتك',
+        slide1_desc: 'رحلات يومية، يخوت ومشاهدة الدلافين، سهرات ليلية، وإقامات مميزة مصممة خصيصاً لراحتك داخل الجونة.',
+        slide2_title: 'رحلات يخت ومشاهدة الدلافين',
+        slide2_desc: 'استمتع بيوم كامل في عرض البحر الأحمر مع السنوركلينج والغداء على متن اليخت.',
+        slide3_title: 'أقوى السهرات والحفلات الليلية',
+        slide3_desc: 'دخول وتنظيم كامل لأفضل أماكن السهر في المارينا والداون تاون بأفضل الأسعار.',
+        video_badge: 'شاهد التجربة 🎬',
+        video_fallback: 'متصفحك لا يدعم تشغيل الفيديو.',
+        custom_heading: 'ظبط رحلتك على مزاجك',
+        watch_trip_title: 'شوف رحلتك',
+        watch_trip_sub: 'اضغط هنا لفتح البروجرامات الخمسة واختيار البرامج التي تناسبك',
+        watch_trip_btn: 'شوف رحلتك',
+        details_btn: 'التفاصيل',
+        choose_for_you: 'اختيار ليك',
+        chosen_done: 'تم الاختيار ✓',
+        back_to_programs: 'عودة للبرامج',
+        p1_title: '1. جولة حرة في الجونة',
+        p1_brief: 'استكشاف أبرز معالم الجونة والمارينا والداون تاون بحرية وتنظيم كامل.',
+        p1_desc: 'جولة شاملة لأهم معالم الجونة: مدخل وبوابة الجونة، المارينا، برج الجولف، الداون تاون، والبازار مع مرشد مرافق.',
+        p2_title: '2. رحلة يخت ومشاهدة الدلافين',
+        p2_brief: 'يوم بحري ممتع لمشاهدة الدلافين مع سنوركلينج وغداء على متن اليخت.',
+        p2_desc: 'يوم كامل على متن يخت فاخر في البحر الأحمر لمشاهدة الدلافين، محطتين سنوركلينج، وغداء ومشروبات طوال الرحلة.',
+        p3_title: '3. سهرات وحفلات ليلية',
+        p3_brief: 'تنظيم دخول وحجز لأفضل سهرات الجونة وحفلاتها الليلية.',
+        p3_desc: 'تنظيم دخول وحجز طاولات لأقوى سهرات الجونة في زوني، نويرة، وأرورا مع توصيل مريح.',
+        p4_title: '4. سفاري وبيتش باجي',
+        p4_brief: 'مغامرة سفاري وقت الغروب بالبيتش باجي وأجواء صحراوية مميزة.',
+        p4_desc: 'مغامرة سفاري في صحراء الجونة وقت الغروب بالبيتش باجي مع عشاء بدوي وعرض شرقي.',
+        p5_title: '5. إقامة فيلا أو شاليه',
+        p5_brief: 'إقامة مريحة في شاليهات وفيلات مختارة داخل الجونة.',
+        p5_desc: 'حجز شاليهات وفيلات مطلة على اللاجون أو حمام السباحة داخل الجونة بأفضل التجهيزات.',
+        register_heading: 'سجل حجزك',
+        you_selected_label: 'أنت اخترت:',
+        none_selected: 'لم تقم باختيار أي بروجرام بعد',
+        select_guests_label: 'عدد الأفراد:',
+        total_price_label: 'السعر الإجمالي:',
+        confirm_wa_btn: 'تأكيد عبر واتساب',
+        about_heading: 'من نحن',
+        about_text: 'يلا جونا تجربة متكاملة لتنظيم رحلات الجونة واليخوت والسهرات والإقامات بسهولة ووضوح، مع اهتمام بأدق التفاصيل من لحظة وصولك وحتى نهاية رحلتك.'
+      },
+      en: {
+        dir: 'ltr',
+        home: 'Home',
+        custom: 'Customize Your Trip',
+        about: 'About Us',
+        book: 'Book Now',
+        tagline: 'Your Experience Starts Here',
+        slide1_title: 'Discover El Gouna Your Way',
+        slide1_desc: 'Daily tours, dolphin-watching yacht trips, nightlife parties, and premium stays tailored just for you.',
+        slide2_title: 'Yacht Trips & Dolphin Watching',
+        slide2_desc: 'Enjoy a full day in the Red Sea with snorkeling stops and lunch served on board.',
+        slide3_title: 'Best Nightlife & Parties',
+        slide3_desc: 'Full access and VIP arrangement for top nightlife spots in the Marina and Downtown.',
+        video_badge: 'Watch Experience 🎬',
+        video_fallback: 'Your browser does not support the video tag.',
+        custom_heading: 'Customize Your Trip',
+        watch_trip_title: 'See Your Trip',
+        watch_trip_sub: 'Click here to open the 5 programs and pick what suits you best',
+        watch_trip_btn: 'See Your Trip',
+        details_btn: 'Details',
+        choose_for_you: 'Choose for You',
+        chosen_done: 'Selected ✓',
+        back_to_programs: 'Back to Programs',
+        p1_title: '1. Free Tour in El Gouna',
+        p1_brief: 'Explore El Gouna landmarks, Marina, and Downtown with smooth arrangement.',
+        p1_desc: 'Guided sightseeing tour covering El Gouna Gate, Marina, Golf Tower, Downtown, and the Bazaar.',
+        p2_title: '2. Yacht & Dolphin Watching',
+        p2_brief: 'Full Red Sea yacht day with dolphin spotting, snorkeling, and onboard lunch.',
+        p2_desc: 'Full day on a luxury Red Sea yacht with dolphin spotting, 2 snorkeling stops, lunch, and drinks.',
+        p3_title: '3. Nightlife & Parties',
+        p3_brief: 'VIP entry and table arrangement for top El Gouna nightlife spots.',
+        p3_desc: 'VIP entry and table arrangement for top El Gouna nightlife spots (Zoni, Noira, Aurora) with transfer.',
+        p4_title: '4. Desert Safari & Quad Bike',
+        p4_brief: 'Sunset quad bike safari in the El Gouna desert with desert vibes.',
+        p4_desc: 'Sunset quad bike safari in the El Gouna desert with Bedouin dinner and oriental show.',
+        p5_title: '5. Villa or Chalet Stay',
+        p5_brief: 'Comfortable stay in selected villas and chalets inside El Gouna.',
+        p5_desc: 'Lagoon-view or pool-view villas and chalets in El Gouna fully equipped for your stay.',
+        register_heading: 'Register Your Booking',
+        you_selected_label: 'You Selected:',
+        none_selected: 'No program selected yet',
+        select_guests_label: 'Guests:',
+        total_price_label: 'Total Price:',
+        confirm_wa_btn: 'Confirm on WhatsApp',
+        about_heading: 'About Us',
+        about_text: 'Yalla Gouna offers tailored El Gouna tours, yacht trips, nightlife, and stays with smooth planning from arrival to departure.'
+      },
+      de: {
+        dir: 'ltr',
+        home: 'Startseite',
+        custom: 'Reise individuell planen',
+        about: 'Über uns',
+        book: 'Jetzt buchen',
+        tagline: 'Dein Erlebnis beginnt hier',
+        slide1_title: 'Entdecke El Gouna auf deine Art',
+        slide1_desc: 'Tagestouren, Delfin-Yachtausflüge, Nachtleben und exklusive Unterkünfte – maßgeschneidert für dich.',
+        slide2_title: 'Yachtausflüge & Delfinbeobachtung',
+        slide2_desc: 'Genieße einen ganzen Tag auf dem Roten Meer inklusive Schnorcheln und Mittagessen an Bord.',
+        slide3_title: 'Bestes Nachtleben & Partys',
+        slide3_desc: 'Zugang und Organisation für die besten Party-Locations in der Marina und Downtown.',
+        video_badge: 'Erlebnis ansehen 🎬',
+        video_fallback: 'Dein Browser unterstützt das Video-Tag nicht.',
+        custom_heading: 'Reise individuell planen',
+        watch_trip_title: 'Deine Reise ansehen',
+        watch_trip_sub: 'Klicke hier, um die 5 Programme zu öffnen und auszuwählen',
+        watch_trip_btn: 'Deine Reise ansehen',
+        details_btn: 'Details',
+        choose_for_you: 'Für dich wählen',
+        chosen_done: 'Ausgewählt ✓',
+        back_to_programs: 'Zurück zu den Programmen',
+        p1_title: '1. Freie Tour durch El Gouna',
+        p1_brief: 'Entdecke Marina, Downtown und Highlights in El Gouna flexibel.',
+        p1_desc: 'Geführte Tour durch El Gouna: Tor, Marina, Golfturm, Downtown und Basar.',
+        p2_title: '2. Yacht- & Delfintour',
+        p2_brief: 'Ganztägige Bootstour auf dem Roten Meer mit Delfinen und Mittagessen.',
+        p2_desc: 'Ganztägige Luxus-Yachttour auf dem Roten Meer mit Delfinen, Schnorcheln und Mittagessen.',
+        p3_title: '3. Nachtleben & Partys',
+        p3_brief: 'VIP-Zugang und Organisation für Top-Clubs in El Gouna.',
+        p3_desc: 'VIP-Zugang und Tischreservierung für die besten Clubs in El Gouna inklusive Transfer.',
+        p4_title: '4. Wüstensafari & Quad',
+        p4_brief: 'Quad-Safari zum Sonnenuntergang in der Wüste von El Gouna.',
+        p4_desc: 'Sonnenuntergangs-Quad-Safari in der Wüste von El Gouna mit Beduinen-Abendessen.',
+        p5_title: '5. Villa oder Chalet',
+        p5_brief: 'Komfortable Chalets und Villen in El Gouna.',
+        p5_desc: 'Villen und Chalets mit Lagunen- oder Poolblick in El Gouna.',
+        register_heading: 'Buchung registrieren',
+        you_selected_label: 'Deine Auswahl:',
+        none_selected: 'Noch kein Programm ausgewählt',
+        select_guests_label: 'Personen:',
+        total_price_label: 'Gesamtpreis:',
+        confirm_wa_btn: 'Über WhatsApp bestätigen',
+        about_heading: 'Über uns',
+        about_text: 'Yalla Gouna organisiert Ausflüge in El Gouna, Bootstouren, Nachtleben und Unterkünfte – zuverlässig und individuell.'
+      },
+      ru: {
+        dir: 'ltr',
+        home: 'Главная',
+        custom: 'Собери свой тур',
+        about: 'О нас',
+        book: 'Забронировать',
+        tagline: 'Ваше приключение начинается здесь',
+        slide1_title: 'Открой Эль-Гуну по-своему',
+        slide1_desc: 'Ежедневные туры, прогулки на яхте с дельфинами, вечеринки и проживание специально для вас.',
+        slide2_title: 'Прогулки на яхте и дельфины',
+        slide2_desc: 'Проведите целый день в Красном море со снорклингом и обедом на борту яхты.',
+        slide3_title: 'Лучшие вечеринки и ночная жизнь',
+        slide3_desc: 'Организация отдыха в лучших клубах Марины и Даунтауна по отличным ценам.',
+        video_badge: 'Смотреть видео 🎬',
+        video_fallback: 'Ваш браузер не поддерживает видео.',
+        custom_heading: 'Собери свой тур',
+        watch_trip_title: 'Посмотри свой тур',
+        watch_trip_sub: 'Нажмите, чтобы открыть 5 программ и выбрать подходящие',
+        watch_trip_btn: 'Посмотри свой тур',
+        details_btn: 'Детали',
+        choose_for_you: 'Выбрать для вас',
+        chosen_done: 'Выбрано ✓',
+        back_to_programs: 'Назад к программам',
+        p1_title: '1. Свободный тур по Эль-Гуне',
+        p1_brief: 'Знакомство с Мариной, Даунтауном и достопримечательностями Эль-Гуны.',
+        p1_desc: 'Обзорная экскурсия по Эль-Гуне: Марина, Гольф-башня, Даунтаун и базар.',
+        p2_title: '2. Прогулка на яхте и дельфины',
+        p2_brief: 'День на яхте в Красном море: дельфины, снорклинг и обед.',
+        p2_desc: 'Целый день на яхте в Красном море: дельфины, снорклинг, обед и напитки.',
+        p3_title: '3. Вечеринки и ночная жизнь',
+        p3_brief: 'Вход и организация отдыха в лучших клубах Эль-Гуны.',
+        p3_desc: 'Вход и бронь столов в лучших клубах Эль-Гуны с трансфером.',
+        p4_title: '4. Сафари и квадроциклы',
+        p4_brief: 'Сафари на закате в пустыне Эль-Гуны.',
+        p4_desc: 'Сафари на закате в пустыне Эль-Гуны с ужином и шоу-программой.',
+        p5_title: '5. Вилла или шале',
+        p5_brief: 'Комфортные виллы и шале в Эль-Гуне.',
+        p5_desc: 'Аренда вилл и шале с видом на лагуну или бассейн в Эль-Гуне.',
+        register_heading: 'Оформить бронь',
+        you_selected_label: 'Вы выбрали:',
+        none_selected: 'Программы пока не выбраны',
+        select_guests_label: 'Гости:',
+        total_price_label: 'Итоговая цена:',
+        confirm_wa_btn: 'Подтвердить в WhatsApp',
+        about_heading: 'О нас',
+        about_text: 'Yalla Gouna организует туры по Эль-Гуне, морские прогулки, вечеринки и проживание с комфортом на каждом этапе.'
+      }
+    };
+
+    let currentLang = 'ar';
+    const selectedPrograms = new Set();
+    let guestCount = 1;
+    let activeDetailProgramId = null;
+
+    function setLanguage(lang, btnElement) {
+      currentLang = lang;
+      document.querySelectorAll('.yg-flag-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) {
+        btnElement.classList.add('active');
+      } else {
+        const matchedBtn = document.querySelector(`.yg-flag-btn[onclick*="'${lang}'"]`);
+        if (matchedBtn) matchedBtn.classList.add('active');
+      }
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = translations[lang].dir;
+      document.getElementById('nav-links').style.direction = translations[lang].dir;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      ['p1', 'p2', 'p3', 'p4', 'p5'].forEach(id => {
+        const btn = document.getElementById(`btn-${id}`);
+        if (btn) {
+          btn.textContent = selectedPrograms.has(id)
+            ? translations[lang].chosen_done
+            : translations[lang].choose_for_you;
+        }
+      });
+
+      if (activeDetailProgramId) {
+        renderWhiteDetailsContent(activeDetailProgramId);
+      }
+
+      updateBookingSummary();
+      localStorage.setItem('yg_lang', lang);
+    }
+
+    // السلايدر
+    const track = document.getElementById('ygTrack');
+    const slides = document.querySelectorAll('.yg-slide');
+    const dotsContainer = document.getElementById('ygDots');
+    let currentIndex = 0;
+    let autoSlideInterval;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.classList.add('yg-dot');
+      if (idx === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.yg-dot');
+
+    function updateSlider() {
+      track.style.transform = `translateX(${currentIndex * 100}%)`;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[currentIndex].classList.add('active');
+    }
+
+    function moveSlide(step) {
+      currentIndex = (currentIndex + step + slides.length) % slides.length;
+      updateSlider();
+      resetTimer();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+      resetTimer();
+    }
+
+    function startAutoSlide() {
+      autoSlideInterval = setInterval(() => moveSlide(1), 4000);
+    }
+
+    function resetTimer() {
+      clearInterval(autoSlideInterval);
+      startAutoSlide();
+    }
+
+    document.getElementById('ygSlider').addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+    document.getElementById('ygSlider').addEventListener('mouseleave', startAutoSlide);
+
+    // فتح/إغلاق البروجرامات الخمسة
+    function toggleProgramsList() {
+      const container = document.getElementById('programsContainer');
+      container.classList.toggle('open');
+    }
+
+    // فتح الصفحة البيضاء الكاملة للتفاصيل
+    function openWhiteDetailsPage(progId) {
+      activeDetailProgramId = progId;
+      renderWhiteDetailsContent(progId);
+      const page = document.getElementById('whiteDetailsPage');
+      page.classList.add('open');
+      page.scrollTop = 0;
+    }
+
+    function renderWhiteDetailsContent(progId) {
+      const dict = translations[currentLang];
+      const media = programMedia[progId];
+      if (!dict || !media) return;
+
+      document.getElementById('detailPageTitle').textContent = dict[`${progId}_title`] || '';
+      document.getElementById('detailPagePrice').textContent = media.price;
+      document.getElementById('detailPageDesc').textContent = dict[`${progId}_desc`] || '';
+
+      const img1 = document.getElementById('detailImg1');
+      const img2 = document.getElementById('detailImg2');
+      img1.onerror = () => { img1.src = media.fallback1; };
+      img2.onerror = () => { img2.src = media.fallback2; };
+      img1.src = media.img1;
+      img2.src = media.img2;
+    }
+
+    // العودة للبرامج من الصفحة البيضاء
+    function closeWhiteDetailsPage() {
+      document.getElementById('whiteDetailsPage').classList.remove('open');
+      activeDetailProgramId = null;
+      document.getElementById('programsContainer').classList.add('open');
+      document.getElementById('custom-trip').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // اختيار أو إلغاء اختيار بروجرام
+    function toggleChooseProgram(progId) {
+      const card = document.getElementById(`card-${progId}`);
+      const btn = document.getElementById(`btn-${progId}`);
+
+      if (selectedPrograms.has(progId)) {
+        selectedPrograms.delete(progId);
+        card.classList.remove('selected');
+        btn.classList.remove('chosen');
+        btn.textContent = translations[currentLang].choose_for_you;
+      } else {
+        selectedPrograms.add(progId);
+        card.classList.add('selected');
+        btn.classList.add('chosen');
+        btn.textContent = translations[currentLang].chosen_done;
+      }
+
+      updateBookingSummary();
+    }
+
+    // زيادة أو إنقاص عدد الأفراد بالسهمين
+    function changeGuestCount(delta) {
+      const nextVal = guestCount + delta;
+      if (nextVal < 1) return;
+      guestCount = nextVal;
+      document.getElementById('guestCountDisplay').textContent = guestCount;
+      updateBookingSummary();
+    }
+
+    // تحديث سجل حجزك والسعر الإجمالي
+    function updateBookingSummary() {
+      const listSpan = document.getElementById('selectedProgramsText');
+      const totalSpan = document.getElementById('finalTotalEur');
+
+      if (selectedPrograms.size === 0) {
+        listSpan.textContent = translations[currentLang].none_selected;
+        totalSpan.textContent = '0';
+        return;
+      }
+
+      const names = [];
+      let sumPerPerson = 0;
+
+      selectedPrograms.forEach(id => {
+        const card = document.getElementById(`card-${id}`);
+        const price = Number(card.getAttribute('data-price')) || 0;
+        const title = translations[currentLang][`${id}_title`] || id;
+        names.push(title);
+        sumPerPerson += price;
+      });
+
+      listSpan.textContent = names.join(' + ');
+      totalSpan.textContent = sumPerPerson * guestCount;
+    }
+
+    // تأكيد الحجز عبر واتساب برقمك 201554679616
+    function confirmOnWhatsApp() {
+      const chosenText = document.getElementById('selectedProgramsText').textContent;
+      const totalAmount = document.getElementById('finalTotalEur').textContent;
+
+      if (selectedPrograms.size === 0) {
+        alert(translations[currentLang].none_selected);
+        return;
+      }
+
+      const message = encodeURIComponent(
+        `Yalla Gouna Booking:\nPrograms: ${chosenText}\nGuests: ${guestCount}\nTotal Price: ${totalAmount} EUR`
+      );
+      const waUrl = `https://api.whatsapp.com/send?phone=201554679616&text=${message}`;
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('yg_lang') || 'ar';
+      setLanguage(savedLang);
+      startAutoSlide();
+    });
+
+    const ygTranslations = {
+  ar: {
+    book_now: 'احجز الآن',
+    selected_btn: 'تم الاختيار ✓',
+    details: 'التفاصيل',
+    back_to_programs: 'عودة للبرامج',
+    no_selection: 'البرامج المختارة: لم يتم اختيار برنامج بعد (يمكنك اختيار أكثر من برنامج)',
+    selection_prefix: 'البرامج المختارة',
+    price_label: 'السعر',
+    alert_chosen_prefix: 'البرامج المختارة:\n- ',
+    alert_none: 'تم فتح الحجز؛ يمكنك اختيار برنامج أو أكثر من القائمة.',
+
+    prog1_title: '1. جولة حرة في الجونة',
+    prog1_desc: 'استكشف أبرز معالم الجونة والمارينا والداون تاون بتنظيم مرن ومريح.',
+    prog1_full: 'جولة مميزة تشمل أبرز نقاط الجونة: البوابة، المارينا، الداون تاون، والبازار مع مرونة كاملة في الوقت وتنسيق الدخول.',
+
+    prog2_title: '2. رحلة يخت ومشاهدة الدلافين',
+    prog2_desc: 'يوم بحري كامل لمشاهدة الدلافين مع توقفات بحرية وغداء على متن اليخت.',
+    prog2_full: 'رحلة بحرية متكاملة باليخت في البحر الأحمر مع فرصة لمشاهدة الدلافين، أنشطة مائية، ووجبة غداء ومشروبات.',
+
+    prog3_title: '3. سهرات وحفلات ليلية',
+    prog3_desc: 'سهرات مسائية وحجوزات لأبرز الأماكن والفعاليات الليلية في الجونة.',
+    prog3_full: 'تنظيم وحجز لأجمل السهرات والسهرات الليلية في الجونة بأجواء ممتعة وتنسيق مسبق.',
+
+    prog4_title: '4. إقامة فيلا أو شاليه في الجونة',
+    prog4_desc: 'فيلات وشاليهات مختارة بعناية لإقامة مريحة وخصوصية داخل الجونة.',
+    prog4_full: 'إقامة مريحة في فيلا أو شاليه داخل الجونة مناسبة للعائلات والأصدقاء مع سهولة الوصول للخدمات.',
+
+    prog5_title: '5. باكج متكامل (جولة + بحر + سهرة)',
+    prog5_desc: 'باكج يجمع الجولة والرحلة البحرية والسهرة في خطة واحدة متكاملة.',
+    prog5_full: 'باكج شامل يجمع بين جولة الجونة، رحلة اليخت البحرية، والسهرة الليلية بسعر مجمّع وتنسيق كامل.'
+  },
+
+  en: {
+    book_now: 'Book Now',
+    selected_btn: 'Selected ✓',
+    details: 'Details',
+    back_to_programs: 'Back to Programs',
+    no_selection: 'Selected programs: None yet (you can select multiple programs)',
+    selection_prefix: 'Selected programs',
+    price_label: 'Price',
+    alert_chosen_prefix: 'Selected programs:\n- ',
+    alert_none: 'Booking ready; you can select one or more programs from the list.',
+
+    prog1_title: '1. El Gouna Sightseeing Tour',
+    prog1_desc: 'Explore El Gouna highlights, Marina, and Downtown with flexible planning.',
+    prog1_full: 'Guided sightseeing experience covering El Gouna Gate, Marina, Downtown, and Bazaar with smooth coordination.',
+
+    prog2_title: '2. Yacht & Dolphin Trip',
+    prog2_desc: 'Full day at sea for dolphin watching, water stops, and lunch on board.',
+    prog2_full: 'Full-day Red Sea yacht cruise featuring dolphin watching spots, sea stops, and onboard lunch.',
+
+    prog3_title: '3. Nightlife & Parties',
+    prog3_desc: 'Evening outings and reservations at top nightlife spots in El Gouna.',
+    prog3_full: 'Curated evening outings and access to lively night venues and events in El Gouna.',
+
+    prog4_title: '4. Villa or Chalet Stay in El Gouna',
+    prog4_desc: 'Handpicked villas and chalets for a comfortable stay in El Gouna.',
+    prog4_full: 'Comfortable villa or chalet accommodation in El Gouna ideal for couples, friends, or families.',
+
+    prog5_title: '5. Combo Package (Tour + Sea + Night)',
+    prog5_desc: 'All-in-one bundle combining sightseeing, boat trip, and nightlife.',
+    prog5_full: 'Complete bundle combining an El Gouna tour, yacht excursion, and evening party in one plan.'
+  },
+
+  de: {
+    book_now: 'Jetzt buchen',
+    selected_btn: 'Ausgewählt ✓',
+    details: 'Details',
+    back_to_programs: 'Zurück zu den Programmen',
+    no_selection: 'Ausgewählte Programme: Noch keines gewählt (Mehrfachauswahl möglich)',
+    selection_prefix: 'Ausgewählte Programme',
+    price_label: 'Preis',
+    alert_chosen_prefix: 'Ausgewählte Programme:\n- ',
+    alert_none: 'Buchung bereit; Sie können ein oder mehrere Programme auswählen.',
+
+    prog1_title: '1. El Gouna Stadtrundfahrt',
+    prog1_desc: 'Entdecken Sie Marina, Downtown und Highlights in El Gouna flexibel.',
+    prog1_full: 'Abwechslungsreiche Tour durch El Gouna inklusive Marina, Downtown und Basar mit reibungsloser Organisation.',
+
+    prog2_title: '2. Yacht- & Delfintour',
+    prog2_desc: 'Ganztägiger Bootsausflug mit Delfinbeobachtung und Mittagessen an Bord.',
+    prog2_full: 'Ganztägige Yachtfahrt im Roten Meer mit Delfin-Spots, Badestopps und Mittagessen an Bord.',
+
+    prog3_title: '3. Nachtleben & Partys',
+    prog3_desc: 'Abendprogramme und Reservierungen für beliebte Locations in El Gouna.',
+    prog3_full: 'Organisierte Abendausflüge und Reservierungen für angesagte Bars und Events in El Gouna.',
+
+    prog4_title: '4. Villa oder Chalet in El Gouna',
+    prog4_desc: 'Ausgewählte Villen und Chalets für einen entspannten Aufenthalt.',
+    prog4_full: 'Komfortable Villa oder Chalet in El Gouna mit guter Lage und viel Privatsphäre.',
+
+    prog5_title: '5. Kombi-Paket (Tour + Meer + Abend)',
+    prog5_desc: 'Kombipaket aus Stadtrundfahrt, Bootstour und Abendprogramm.',
+    prog5_full: 'Komplettpaket mit El-Gouna-Tour, Yachtausflug und Abend-Event zu einem attraktiven Gesamtpreis.'
+  },
+
+  ru: {
+    book_now: 'Забронировать',
+    selected_btn: 'Выбрано ✓',
+    details: 'Подробнее',
+    back_to_programs: 'Назад к программам',
+    no_selection: 'Выбранные программы: пока не выбрано (можно выбрать несколько)',
+    selection_prefix: 'Выбранные программы',
+    price_label: 'Цена',
+    alert_chosen_prefix: 'Выбранные программы:\n- ',
+    alert_none: 'Бронирование доступно; выберите одну или несколько программ из списка.',
+
+    prog1_title: '1. Обзорная прогулка по Эль-Гуне',
+    prog1_desc: 'Знакомство с Мариной, Даунтауном и главными местами Эль-Гуны.',
+    prog1_full: 'Удобная прогулка по ключевым локациям Эль-Гуны: Марина, Даунтаун, базар и продуманный маршрут.',
+
+    prog2_title: '2. Яхта и наблюдение за дельфинами',
+    prog2_desc: 'Морская прогулка на целый день с поиском дельфинов и обедом на яхте.',
+    prog2_full: 'День на яхте в Красном море: наблюдение за дельфинами, остановки для плавания и обед на борту.',
+
+    prog3_title: '3. Ночная жизнь и вечеринки',
+    prog3_desc: 'Вечерний отдых и бронирование мест в популярных локациях Эль-Гуны.',
+    prog3_full: 'Организация вечернего отдыха и бронирование столиков или входов на вечерние события в Эль-Гуне.',
+
+    prog4_title: '4. Вилла или шале в Эль-Гуне',
+    prog4_desc: 'Комфортные виллы и шале для спокойного отдыха в Эль-Гуне.',
+    prog4_full: 'Размещение в вилле или шале в Эль-Гуне для пар, друзей или семьи в комфортной обстановке.',
+
+    prog5_title: '5. Комбо-пакет (тур + море + вечер)',
+    prog5_desc: 'Единый пакет: прогулка по Эль-Гуне, морская прогулка и вечерний отдых.',
+    prog5_full: 'Выгодный комплексный пакет, объединяющий прогулку по Эль-Гуне, яхту и вечернюю программу.'
+  }
+};
+
+let currentYgLang = 'ar';
+let activeDetailKey = null;
+const selectedProgramsMap = new Map();
+
+function getLangDict(lang) {
+  return ygTranslations[lang] || ygTranslations.ar;
+}
+
+function updateYgSummary() {
+  const summaryEl = document.getElementById('ygSelectedSummary');
+  if (!summaryEl) return;
+  const dict = getLangDict(currentYgLang);
+  const titles = Array.from(selectedProgramsMap.keys()).map((key) => dict[`${key}_title`] || key);
+
+  summaryEl.textContent = titles.length
+    ? `${dict.selection_prefix} (${titles.length}): ${titles.join(', ')}`
+    : dict.no_selection;
+}
+
+function renderWhiteDetailsContent(key) {
+  const dict = getLangDict(currentYgLang);
+  const card = document.querySelector(`.yg-program-card[data-program-key="${key}"]`);
+  if (!card) return;
+
+  const titleEl = document.getElementById('detailPageTitle');
+  const priceEl = document.getElementById('detailPagePrice');
+  const descEl = document.getElementById('detailPageDesc');
+  const img1El = document.getElementById('detailImg1');
+  const img2El = document.getElementById('detailImg2');
+
+  if (titleEl) titleEl.textContent = dict[`${key}_title`] || '';
+  if (priceEl) priceEl.textContent = `${dict.price_label}: €${card.dataset.price || ''}`;
+  if (descEl) descEl.textContent = dict[`${key}_full`] || dict[`${key}_desc`] || '';
+  if (img1El) img1El.src = card.dataset.img1 || '';
+  if (img2El) img2El.src = card.dataset.img2 || card.dataset.img1 || '';
+}
+
+function openWhiteDetailsPage(key) {
+  activeDetailKey = key;
+  renderWhiteDetailsContent(key);
+  const page = document.getElementById('whiteDetailsPage');
+  if (page) {
+    page.style.display = 'block';
+    page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function closeWhiteDetailsPage() {
+  activeDetailKey = null;
+  const page = document.getElementById('whiteDetailsPage');
+  if (page) page.style.display = 'none';
+}
+
+function applyYallaGounaLanguage(lang) {
+  currentYgLang = ygTranslations[lang] ? lang : 'ar';
+  const dict = getLangDict(currentYgLang);
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (k === 'book_now') {
+      const card = el.closest('.yg-program-card');
+      const isSelected = card && card.classList.contains('selected');
+      el.textContent = isSelected ? dict.selected_btn : dict.book_now;
+    } else if (dict[k]) {
+      el.textContent = dict[k];
+    }
+  });
+
+  updateYgSummary();
+  if (activeDetailKey) {
+    renderWhiteDetailsContent(activeDetailKey);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const savedLang = localStorage.getItem('yg_lang') || document.documentElement.lang || 'ar';
+  applyYallaGounaLanguage(savedLang);
+
+  document.querySelectorAll('.yg-program-card').forEach((card) => {
+    const key = card.dataset.programKey;
+    const price = Number(card.dataset.price || 0);
+    const bookBtn = card.querySelector('.yg-btn-book');
+    const detailsBtn = card.querySelector('.yg-btn-details');
+
+    if (bookBtn) {
+      bookBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dict = getLangDict(currentYgLang);
+        card.classList.toggle('selected');
+
+        if (card.classList.contains('selected')) {
+          selectedProgramsMap.set(key, price);
+          bookBtn.textContent = dict.selected_btn;
+        } else {
+          selectedProgramsMap.delete(key);
+          bookBtn.textContent = dict.book_now;
+        }
+        updateYgSummary();
+      });
+    }
+
+    if (detailsBtn) {
+      detailsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openWhiteDetailsPage(key);
+      });
+    }
+  });
+
+  const mainBookBtn = document.getElementById('ygMainBookBtn');
+  if (mainBookBtn) {
+    mainBookBtn.disabled = false;
+    mainBookBtn.addEventListener('click', () => {
+      const dict = getLangDict(currentYgLang);
+      const chosenTitles = Array.from(selectedProgramsMap.keys()).map((k) => dict[`${k}_title`] || k);
+      alert(chosenTitles.length ? `${dict.alert_chosen_prefix}${chosenTitles.join('\n- ')}` : dict.alert_none);
+    });
+  }
+});
+  </script>
+
+</body>
+</html>
